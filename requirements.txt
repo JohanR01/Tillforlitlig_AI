@@ -2,3 +2,4 @@ clingo
 ultralytics
 streamlit
 scipy
+lap        # behövs för video-tracking i Ultralytics

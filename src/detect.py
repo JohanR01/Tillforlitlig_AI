@@ -60,7 +60,7 @@ from pathlib import Path
 from ultralytics import YOLO
 
 PROJECT_DIR = Path(__file__).parent.parent
-MODEL_PATH = PROJECT_DIR / "models" / "yolo26n.pt"   # laddas ner första gången
+MODEL_PATH = PROJECT_DIR / "models" / "yolo26s.pt"   # laddas ner första gången
 OUTPUT_DIR = PROJECT_DIR / "data" / "output"
 
 VIDEO_SUFFIXES = {".mp4", ".mov", ".avi", ".mkv", ".m4v", ".webm"}
