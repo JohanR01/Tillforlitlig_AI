@@ -1,0 +1,20 @@
+{
+  "frame_id": "ground_0_personer",
+  "image_size": [
+    640,
+    427
+  ],
+  "detections": [
+    {
+      "id": "d1",
+      "class": "car",
+      "confidence": 0.95,
+      "box": {
+        "x1": 0.0,
+        "y1": 0.0,
+        "x2": 1.0,
+        "y2": 1.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# YOLO-modeller (stora filer, laddas ner automatiskt)
+models/
+*.pt
+
+# Resultat från detect.py
+data/output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# macOS
+.DS_Store

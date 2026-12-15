@@ -1,0 +1,31 @@
+{
+  "frame_id": "ground_lag_konfidens",
+  "image_size": [
+    640,
+    427
+  ],
+  "detections": [
+    {
+      "id": "d1",
+      "class": "person",
+      "confidence": 0.55,
+      "box": {
+        "x1": 0.1,
+        "y1": 0.25,
+        "x2": 0.3,
+        "y2": 0.8
+      }
+    },
+    {
+      "id": "d2",
+      "class": "person",
+      "confidence": 0.3,
+      "box": {
+        "x1": 0.6,
+        "y1": 0.25,
+        "x2": 0.8,
+        "y2": 0.8
+      }
+    }
+  ]
+}

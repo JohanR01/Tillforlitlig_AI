@@ -1,0 +1,42 @@
+{
+  "frame_id": "ground_fler_an_saten",
+  "image_size": [
+    640,
+    427
+  ],
+  "detections": [
+    {
+      "id": "d1",
+      "class": "person",
+      "confidence": 0.91,
+      "box": {
+        "x1": 0.05,
+        "y1": 0.25,
+        "x2": 0.25,
+        "y2": 0.8
+      }
+    },
+    {
+      "id": "d2",
+      "class": "person",
+      "confidence": 0.84,
+      "box": {
+        "x1": 0.4,
+        "y1": 0.25,
+        "x2": 0.6,
+        "y2": 0.8
+      }
+    },
+    {
+      "id": "d3",
+      "class": "person",
+      "confidence": 0.77,
+      "box": {
+        "x1": 0.75,
+        "y1": 0.25,
+        "x2": 0.95,
+        "y2": 0.8
+      }
+    }
+  ]
+}

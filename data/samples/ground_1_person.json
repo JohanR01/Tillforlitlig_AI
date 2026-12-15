@@ -1,0 +1,20 @@
+{
+  "frame_id": "ground_1_person",
+  "image_size": [
+    640,
+    427
+  ],
+  "detections": [
+    {
+      "id": "d1",
+      "class": "person",
+      "confidence": 0.88,
+      "box": {
+        "x1": 0.15,
+        "y1": 0.25,
+        "x2": 0.35,
+        "y2": 0.8
+      }
+    }
+  ]
+}

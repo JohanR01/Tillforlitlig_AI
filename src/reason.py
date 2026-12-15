@@ -41,3 +41,93 @@
 #   - Testad på handskrivna faktasträngar.
 #   - Alla fyra tillstånd kan produceras.
 # =============================================================================
+
+from pathlib import Path
+
+import clingo
+
+SRC_DIR = Path(__file__).parent
+
+
+def reason(facts: str) -> dict:
+    ctl = clingo.Control()
+    ctl.load(str(SRC_DIR / "ontology.lp"))
+    ctl.load(str(SRC_DIR / "seats.lp"))
+    ctl.add("base", [], facts)
+    ctl.ground([("base", [])])
+
+    atoms = None
+    with ctl.solve(yield_=True) as handle:
+        for model in handle:
+            # atoms=True ger alla sanna atomer, inte bara de i #show.
+            # Vi behöver även seat_name och det.
+            atoms = list(model.symbols(atoms=True))
+            break
+
+    if atoms is None:
+        return {"seats": [], "satisfiable": False}
+
+    return {"seats": _build_seats(atoms), "satisfiable": True}
+
+
+def _build_seats(atoms: list) -> list:
+    names = {}       # (rad, pos) -> sätets namn
+    states = {}      # (rad, pos) -> tillstånd
+    confidence = {}  # detektions-id -> konfidens
+    assigned = {}    # (rad, pos) -> detektions-id
+    dets = []        # (id, rad, pos)
+    possible = set()
+
+    for atom in atoms:
+        args = atom.arguments
+        if atom.match("seat_name", 3):
+            names[(args[0].name, args[1].number)] = args[2].name
+        elif atom.match("det", 4):
+            det_id = args[0].name
+            confidence[det_id] = args[3].number
+            dets.append((det_id, args[1].name, args[2].number))
+        elif atom.match("possible", 1):
+            possible.add(args[0].name)
+        elif atom.match("assigned", 3):
+            key = (args[1].name, args[2].number)
+            assigned[key] = args[0].name
+            states[key] = "occupied"
+        elif atom.match("empty", 2):
+            states[(args[0].name, args[1].number)] = "empty"
+        elif atom.match("uncertain", 2):
+            states[(args[0].name, args[1].number)] = "uncertain"
+        elif atom.match("not_observed", 2):
+            states[(args[0].name, args[1].number)] = "not_observed"
+
+    seats = []
+    for row, pos in sorted(names):
+        state = states[(row, pos)]
+        det_id = assigned.get((row, pos))
+
+        # uncertain/2 har inget id, så vi letar upp detektionen själva
+        if state == "uncertain":
+            candidates = [d for d, r, p in dets
+                          if (r, p) == (row, pos) and d in possible]
+            det_id = max(candidates, key=confidence.get)
+
+        seats.append({
+            "row": row,
+            "pos": pos,
+            "name": names[(row, pos)],
+            "state": state,
+            "detection": det_id,
+            "confidence": confidence.get(det_id),
+        })
+
+    return seats
+
+
+if __name__ == "__main__":
+    import json
+
+    example = """
+    observed(front).
+    det(d1,front,1,73). certain(d1).
+    det(d2,front,2,51). possible(d2).
+    """
+    print(json.dumps(reason(example), indent=2))

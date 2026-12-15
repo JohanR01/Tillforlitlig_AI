@@ -1,0 +1,4 @@
+clingo
+ultralytics
+streamlit
+scipy
